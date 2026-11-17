@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM DIAGNOSTICS PRO // ULTRA BLACK — APOCALYPTIC THREAT 300+++++</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #02040a;
+            --bg-card: rgba(6, 10, 18, 0.94);
+            --border-color: rgba(0, 255, 200, 0.25);
+            --border-glow: rgba(0, 255, 200, 0.7);
+            --accent-cyan: #00ffc8;
+            --accent-blue: #3b82f6;
+            --accent-purple: #d946ef;
+            --accent-green: #00ff9d;
+            --accent-red: #ff1a3c;
+            --accent-warning: #facc15;
+            --accent-orange: #ff5e00;
+            --text-primary: #e8f4ff;
+            --text-secondary: #8b9cb3;
+            --text-muted: #3d4a5c;
+            --font-sans: 'Inter', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --font-display: 'Orbitron', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        #matrix-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            opacity: 0.16;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1720px;
+            margin: 0 auto;
+            padding: 16px 20px 80px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding: 15px 20px;
+            background: linear-gradient(90deg, rgba(255,26,60,0.12), rgba(0,255,200,0.08), rgba(217,70,239,0.1));
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            backdrop-filter: blur(20px);
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 0 50px rgba(255,26,60,0.15);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            font-size: 2.3rem;
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(255,26,60,0.6));
+            animation: iconPulse 2.5s infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(255,26,60,0.5)); }
+            50% { filter: drop-shadow(0 0 16px rgba(0,255,200,0.7)); }
+        }
+
+        .brand h1 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            background: linear-gradient(90deg, #fff, var(--accent-red), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-sub {
+            font-size: 0.66rem;
+            color: var(--accent-red);
+            letter-spacing: 3.8px;
+            text-transform: uppercase;
+            opacity: 0.95;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn {
+            background: rgba(0, 255, 200, 0.07);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.78rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.25s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .btn:hover {
+            background: rgba(0, 255, 200, 0.18);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 24px rgba(0,255,200,0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            border-color: rgba(255,26,60,0.5);
+            color: var(--accent-red);
+            background: rgba(255,26,60,0.08);
+        }
+
+        .btn-danger:hover {
+            background: rgba(255,26,60,0.2);
+            border-color: var(--accent-red);
+            box-shadow: 0 0 24px rgba(255,26,60,0.4);
+        }
+
+        .status-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 13px;
+            background: rgba(255,26,60,0.12);
+            border: 1px solid rgba(255,26,60,0.45);
+            border-radius: 20px;
+            font-size: 0.74rem;
+            font-family: var(--font-mono);
+            color: var(--accent-red);
+        }
+
+        .status-dot {
+            width: 8px; height: 8px;
+            background: var(--accent-red);
+            border-radius: 50%;
+            animation: pulseRed 1.4s infinite;
+        }
+
+        @keyframes pulseRed {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255,26,60,0.6); }
+            50% { opacity: 0.5; box-shadow: 0 0 0 7px rgba(255,26,60,0); }
+        }
+
+        .score-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 11px;
+            margin-bottom: 18px;
+        }
+
+        .score-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 13px 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .score-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-cyan));
+            opacity: 0.8;
+        }
+
+        .score-card.threat-card {
+            border-color: rgba(255,26,60,0.5);
+            box-shadow: 0 0 25px rgba(255,26,60,0.2);
+        }
+
+        .score-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1.3px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .score-value {
+            font-family: var(--font-display);
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+
+        .score-value.threat-high {
+            color: var(--accent-red);
+            text-shadow: 0 0 12px rgba(255,26,60,0.5);
+            animation: threatGlow 1.8s infinite;
+        }
+
+        @keyframes threatGlow {
+            0%, 100% { text-shadow: 0 0 8px rgba(255,26,60,0.4); }
+            50% { text-shadow: 0 0 18px rgba(255,26,60,0.8); }
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(390px, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 15px 17px;
+            transition: all 0.28s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            border-color: var(--border-glow);
+            transform: translateY(-3px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.55), 0 0 25px rgba(0,255,200,0.1);
+        }
+
+        .card.critical {
+            border-color: rgba(255,26,60,0.4);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 9px;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .card-header-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .card-header i {
+            color: var(--accent-cyan);
+            font-size: 1.1rem;
+        }
+
+        .card.critical .card-header i {
+            color: var(--accent-red);
+        }
+
+        .card-header h2 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            font-family: var(--font-display);
+        }
+
+        .card-badge {
+            font-size: 0.6rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(0,255,200,0.12);
+            color: var(--accent-cyan);
+            font-family: var(--font-mono);
+            letter-spacing: 0.5px;
+        }
+
+        .card-badge.hot {
+            background: rgba(255,26,60,0.18);
+            color: var(--accent-red);
+            animation: badgePulse 1.6s infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.65; }
+        }
+
+        .metrics-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            font-size: 0.82rem;
+            gap: 11px;
+        }
+
+        .metric-label {
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .metric-value {
+            font-family: var(--font-mono);
+            color: var(--accent-cyan);
+            font-weight: 500;
+            text-align: right;
+            word-break: break-all;
+            max-width: 62%;
+        }
+
+        .metric-value.leak {
+            color: var(--accent-red);
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(255,26,60,0.5);
+        }
+
+        .metric-value.ok { color: var(--accent-green); }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 11px;
+            font-size: 0.68rem;
+            font-weight: 600;
+        }
+        .badge-success { background: rgba(0,255,157,0.14); color: var(--accent-green); border: 1px solid rgba(0,255,157,0.35); }
+        .badge-danger  { background: rgba(255,26,60,0.15); color: var(--accent-red); border: 1px solid rgba(255,26,60,0.4); }
+        .badge-warning { background: rgba(250,204,21,0.14); color: var(--accent-warning); border: 1px solid rgba(250,204,21,0.35); }
+        .badge-info    { background: rgba(59,130,246,0.14); color: var(--accent-blue); border: 1px solid rgba(59,130,246,0.35); }
+        .badge-purple  { background: rgba(217,70,239,0.14); color: var(--accent-purple); border: 1px solid rgba(217,70,239,0.35); }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.07);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-cyan));
+            width: 0%;
+            transition: width 0.6s ease;
+        }
+
+        .canvas-container {
+            width: 100%;
+            height: 105px;
+            margin-top: 10px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: rgba(0,0,0,0.4);
+        }
+
+        #webgl-canvas, #canvas-fp {
+            width: 100%;
+            height: 105px;
+            border-radius: 8px;
+            background: #000;
+            margin-top: 7px;
+        }
+
+        .terminal {
+            background: #010308;
+            border: 1px solid rgba(255,26,60,0.25);
+            border-radius: 12px;
+            padding: 12px;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            height: 320px;
+            overflow-y: auto;
+            color: var(--accent-green);
+            line-height: 1.48;
+        }
+
+        .term-line { margin-bottom: 2px; }
+        .term-time { color: var(--text-muted); margin-right: 7px; }
+        .term-info { color: var(--accent-cyan); }
+        .term-warn { color: var(--accent-warning); }
+        .term-err  { color: var(--accent-red); }
+        .term-ok   { color: var(--accent-green); }
+        .term-leak { color: #ff4d6d; font-weight: 700; text-shadow: 0 0 6px rgba(255,26,60,0.4); }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 6px;
+            margin-top: 7px;
+        }
+
+        .feature-item {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 7px;
+            padding: 6px 8px;
+            font-size: 0.71rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .feat-yes { color: var(--accent-green); }
+        .feat-no  { color: var(--accent-red); }
+
+        .full-width { grid-column: 1 / -1; }
+
+        .ip-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-top: 6px;
+        }
+
+        .ip-entry {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,26,60,0.3);
+            border-radius: 7px;
+            padding: 7px 10px;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ip-entry.local { border-color: rgba(250,204,21,0.35); }
+        .ip-entry.public {
+            border-color: rgba(255,26,60,0.55);
+            background: rgba(255,26,60,0.1);
+            box-shadow: 0 0 12px rgba(255,26,60,0.15);
+        }
+
+        .fingerprint-hash {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            word-break: break-all;
+            background: rgba(0,0,0,0.45);
+            padding: 9px;
+            border-radius: 8px;
+            border: 1px solid rgba(0,255,200,0.22);
+            margin-top: 7px;
+            color: var(--accent-cyan);
+            line-height: 1.4;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: var(--bg-card);
+            border: 1px solid var(--accent-red);
+            color: #fff;
+            padding: 13px 20px;
+            border-radius: 10px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.65);
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.35s ease;
+            pointer-events: none;
+            z-index: 9999;
+            font-family: var(--font-mono);
+            font-size: 0.83rem;
+        }
+        #toast.show { opacity: 1; transform: translateY(0); }
+
+        footer {
+            margin-top: 26px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.74rem;
+            font-family: var(--font-mono);
+            padding: 15px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .leak-alert {
+            background: rgba(255,26,60,0.14);
+            border: 1px solid rgba(255,26,60,0.5);
+            border-radius: 9px;
+            padding: 11px 13px;
+            margin-top: 9px;
+            font-size: 0.8rem;
+            color: var(--accent-red);
+            display: none;
+        }
+
+        .leak-alert.show {
+            display: block;
+            animation: alertIn 0.4s ease;
+            box-shadow: 0 0 20px rgba(255,26,60,0.25);
+        }
+
+        @keyframes alertIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 0.74rem;
+            letter-spacing: 1.6px;
+            color: var(--accent-purple);
+            margin: 11px 0 7px;
+            text-transform: uppercase;
+        }
+
+        .terminal::-webkit-scrollbar { width: 5px; }
+        .terminal::-webkit-scrollbar-track { background: transparent; }
+        .terminal::-webkit-scrollbar-thumb { background: rgba(255,26,60,0.35); border-radius: 3px; }
+
+        @media (max-width: 720px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .brand h1 { font-size: 1.15rem; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="matrix-bg"></canvas>
+
+    <div class="container">
+        <header>
+            <div class="brand">
+                <i class="fa-solid fa-skull-crossbones brand-icon"></i>
+                <div>
+                    <h1>SYSTEM DIAGNOSTICS PRO</h1>
+                    <div class="brand-sub">ULTRA BLACK // APOCALYPTIC 300+++++ BUILD</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="status-pill">
+                    <div class="status-dot"></div>
+                    <span>THREAT LEVEL 300+++++ APOCALYPTIC</span>
+                </div>
+                <button class="btn" id="btn-refresh"><i class="fa-solid fa-rotate"></i> Rescan</button>
+                <button class="btn" id="btn-export"><i class="fa-solid fa-download"></i> Export</button>
+                <button class="btn" id="btn-webrtc"><i class="fa-solid fa-bomb"></i> Force WebRTC</button>
+                <button class="btn btn-danger" id="btn-fullscreen"><i class="fa-solid fa-expand"></i> Fullscreen</button>
+            </div>
+        </header>
+
+        <div class="score-bar">
+            <div class="score-card">
+                <div class="score-label">Privacy Score</div>
+                <div class="score-value" id="score-privacy">1</div>
+            </div>
+            <div class="score-card threat-card">
+                <div class="score-label">Threat Level</div>
+                <div class="score-value threat-high" id="score-threat">300+++++</div>
+            </div>
+            <div class="score-card">
+                <div class="score-label">Fingerprint Entropy</div>
+                <div class="score-value" id="score-entropy">99</div>
+            </div>
+            <div class="score-card">
+                <div class="score-label">VPN/Proxy Risk</div>
+                <div class="score-value threat-high" id="score-vpn">99</div>
+            </div>
+            <div class="score-card">
+                <div class="score-label">Uptime</div>
+                <div class="score-value" id="score-uptime">00:00:00</div>
+            </div>
+            <div class="score-card">
+                <div class="score-label">Live FPS</div>
+                <div class="score-value" id="score-fps">--</div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+
+            <!-- WEBRTC LEAK — NUCLEAR APOCALYPTIC AGGRESSION -->
+            <div class="card critical">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <i class="fa-solid fa-radiation"></i>
+                        <h2>WebRTC IP LEAK ENGINE — NUCLEAR 300+++++ MODE</h2>
+                    </div>
+                    <span class="card-badge hot">APOCALYPTIC</span>
+                </div>
+                <div class="metrics-list">
+                    <div class="metric-row">
+                        <span class="metric-label">Engine Status</span>
+                        <span class="metric-value" id="webrtc-status">ARMED</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">STUN Servers</span>
+                        <span class="metric-value" id="webrtc-stun-count">12</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Local IPs Found</span>
+                        <span class="metric-value" id="webrtc-local-count">0</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Public IPs Leaked</span>
+                        <span class="metric-value leak" id="webrtc-public-count">0</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Candidates Harvested</span>
+                        <span class="metric-value" id="webrtc-candidates">0</span>
+                    </div>
+                </div>
+                <div class="section-title">Harvested Addresses</div>
+                <div class="ip-list" id="webrtc-ip-list">
+                    <div style="color:var(--text-muted);font-size:0.76rem;">Initializing multi-STUN attack...</div>
+                </div>
+                <div class="leak-alert" id="webrtc-leak-alert">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <strong> REAL PUBLIC IP LEAKED</strong> — VPN/Proxy failed to protect WebRTC channel.
+                </div>
+            </div>
+
+            <!-- NETWORK -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <i class="fa-solid fa-network-wired"></i>
+                        <h2>Network & Public IP</h2>
+                    </div>
+                    <span class="card-badge">MULTI-SOURCE</span>
+                </div>
+                <div class="metrics-list">
+                    <div class="metric-row"><span class="metric-label">Primary IPv4/IPv6</span><span class="metric-value" id="net-ip">Loading...</span></div>
+                    <div class="metric-row"><span class="metric-label">IP Version</span><span class="metric-value" id="net-ip-version">-</span></div>
+                    <div class="metric-row"><span class="metric-label">ISP / Organization</span><span class="metric-value" id="net-isp">-</span></div>
+                    <div class="metric-row"><span class="metric-label">AS Number</span><span class="metric-value" id="net-asn">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Connection Type</span><span class="metric-value" id="net-type">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Effective Type</span><span class="metric-value" id="net-effective">-</span></div>
+                    <div class="metric-row"><span class="metric-label">RTT / Ping</span><span class="metric-value" id="net-ping">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Downlink Speed</span><span class="metric-value" id="net-downlink">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Save Data Mode</span><span class="metric-value" id="net-savedata">-</span></div>
+                    <div class="metric-row"><span class="metric-label">API Sources Hit</span><span class="metric-value" id="net-sources">-</span></div>
+                </div>
+            </div>
+
+            <!-- GEO -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                        <h2>Geolocation Intel</h2>
+                    </div>
+                    <span class="card-badge">GEO-IP</span>
+                </div>
+                <div class="metrics-list">
+                    <div class="metric-row"><span class="metric-label">Country</span><span class="metric-value" id="geo-country">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Country Code</span><span class="metric-value" id="geo-country-code">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Region / State</span><span class="metric-value" id="geo-region">-</span></div>
+                    <div class="metric-row"><span class="metric-label">City</span><span class="metric-value" id="geo-city">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Postal / ZIP</span><span class="metric-value" id="geo-postal">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Latitude</span><span class="metric-value" id="geo-lat">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Longitude</span><span class="metric-value" id="geo-lon">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Exact Coordinates</span><span class="metric-value" id="geo-coords">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Timezone</span><span class="metric-value" id="geo-tz">-</span></div>
+                    <div class="metric-row"><span class="metric-label">UTC Offset</span><span class="metric-value" id="geo-offset">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Local Time</span><span class="metric-value" id="geo-time">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Currency</span><span class="metric-value" id="geo-currency">-</span></div>
+                </div>
+            </div>
+
+            <!-- HARDWARE -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <i class="fa-solid fa-microchip"></i>
+                        <h2>Hardware Profile</h2>
+                    </div>
+                    <span class="card-badge">CPU / RAM</span>
+                </div>
+                <div class="metrics-list">
+                    <div class="metric-row"><span class="metric-label">Logical Cores</span><span class="metric-value" id="hw-cores">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Device Memory</span><span class="metric-value" id="hw-memory">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Max Touch Points</span><span class="metric-value" id="hw-touch-points">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Touch Support</span><span class="metric-value" id="hw-touch">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Battery Level</span><span class="metric-value" id="hw-battery">-</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" id="battery-bar"></div></div>
+                    <div class="metric-row"><span class="metric-label">Charging Status</span><span class="metric-value" id="hw-charging">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Device Class</span><span class="metric-value" id="hw-device-type">-</span></div>
+                </div>
+            </div>
+
+            <!-- GPU -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <i class="fa-solid fa-display"></i>
+                        <h2>GPU & WebGL</h2>
+                    </div>
+                    <span class="card-badge">UNMASKED</span>
+                </div>
+                <div class="metrics-list">
+                    <div class="metric-row"><span class="metric-label">Renderer</span><span class="metric-value" id="gpu-renderer">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Vendor</span><span class="metric-value" id="gpu-vendor">-</span></div>
+                    <div class="metric-row"><span class="metric-label">WebGL Status</span><span class="metric-value" id="gpu-webgl">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Max Texture Size</span><span class="metric-value" id="gpu-max-tex">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Unmasked Renderer</span><span class="metric-value" id="gpu-unmasked">-</span></div>
+                </div>
+                <canvas id="webgl-canvas"></canvas>
+            </div>
+
+            <!-- DISPLAY -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <i class="fa-solid fa-desktop"></i>
+                        <h2>Display & Viewport</h2>
+                    </div>
+                    <span class="card-badge">SCREEN</span>
+                </div>
+                <div class="metrics-list">
+                    <div class="metric-row"><span class="metric-label">Physical Resolution</span><span class="metric-value" id="scr-res">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Available Screen</span><span class="metric-value" id="scr-avail">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Browser Viewport</span><span class="metric-value" id="scr-viewport">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Device Pixel Ratio</span><span class="metric-value" id="scr-dpr">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Color Depth</span><span class="metric-value" id="scr-depth">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Orientation</span><span class="metric-value" id="scr-orient">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Color Gamut</span><span class="metric-value" id="scr-gamut">-</span></div>
+                </div>
+            </div>
+
+            <!-- BROWSER -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <i class="fa-solid fa-window-maximize"></i>
+                        <h2>Browser Environment</h2>
+                    </div>
+                    <span class="card-badge">UA</span>
+                </div>
+                <div class="metrics-list">
+                    <div class="metric-row"><span class="metric-label">Browser</span><span class="metric-value" id="br-name">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Full User-Agent</span><span class="metric-value" id="br-ua" style="font-size:0.68rem;">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Platform</span><span class="metric-value" id="br-os">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Language</span><span class="metric-value" id="br-lang">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Languages List</span><span class="metric-value" id="br-langs">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Cookies</span><span class="metric-value" id="br-cookies">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Online Status</span><span class="metric-value" id="br-online">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Do Not Track</span><span class="metric-value" id="br-dnt">-</span></div>
+                </div>
+            </div>
+
+            <!-- FINGERPRINT -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <i class="fa-solid fa-fingerprint"></i>
+                        <h2>Full Fingerprint Engine</h2>
+                    </div>
+                    <span class="card-badge">UNIQUE ID</span>
+                </div>
+                <div class="metrics-list">
+                    <div class="metric-row"><span class="metric-label">Canvas Hash</span><span class="metric-value" id="fp-canvas">Calculating...</span></div>
+                    <div class="metric-row"><span class="metric-label">Audio Hash</span><span class="metric-value" id="fp-audio">Calculating...</span></div>
+                    <div class="metric-row"><span class="metric-label">WebGL Hash</span><span class="metric-value" id="fp-webgl">Calculating...</span></div>
+                    <div class="metric-row"><span class="metric-label">Combined Entropy</span><span class="metric-value" id="fp-entropy">99</span></div>
+                </div>
+                <div class="fingerprint-hash" id="fp-full-hash">Generating maximum entropy fingerprint...</div>
+                <canvas id="canvas-fp" style="display:none;"></canvas>
+            </div>
+
+            <!-- PERFORMANCE -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <i class="fa-solid fa-bolt"></i>
+                        <h2>Performance Telemetry</h2>
+                    </div>
+                    <span class="card-badge">REALTIME</span>
+                </div>
+                <div class="metrics-list">
+                    <div class="metric-row"><span class="metric-label">Current FPS</span><span class="metric-value" id="perf-fps">Measuring...</span></div>
+                    <div class="metric-row"><span class="metric-label">JS Heap Used</span><span class="metric-value" id="perf-heap">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Page Load Time</span><span class="metric-value" id="perf-load">-</span></div>
+                    <div class="metric-row"><span class="metric-label">DOM Node Count</span><span class="metric-value" id="perf-nodes">-</span></div>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="fps-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- PRIVACY -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <i class="fa-solid fa-user-secret"></i>
+                        <h2>Privacy & Threat Surface — TOTAL COMPROMISE</h2>
+                    </div>
+                    <span class="card-badge hot">EXTINCTION RISK</span>
+                </div>
+                <div class="metrics-list">
+                    <div class="metric-row"><span class="metric-label">Do Not Track</span><span class="metric-value" id="sec-dnt">-</span></div>
+                    <div class="metric-row"><span class="metric-label">HTTPS Status</span><span class="metric-value" id="sec-https">-</span></div>
+                    <div class="metric-row"><span class="metric-label">WebRTC Risk</span><span class="metric-value" id="sec-webrtc-risk">-</span></div>
+                    <div class="metric-row"><span class="metric-label">AdBlock Detected</span><span class="metric-value" id="sec-adblock">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Tor / Suspicious</span><span class="metric-value" id="sec-tor">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Incognito Likely</span><span class="metric-value" id="sec-incognito">-</span></div>
+                </div>
+            </div>
+
+            <!-- FONTS & FEATURES -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <i class="fa-solid fa-font"></i>
+                        <h2>Fonts & Browser Features</h2>
+                    </div>
+                    <span class="card-badge">ENUMERATION</span>
+                </div>
+                <div class="metrics-list">
+                    <div class="metric-row"><span class="metric-label">Detected Fonts</span><span class="metric-value" id="fonts-count">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Plugins</span><span class="metric-value" id="plugins-count">-</span></div>
+                    <div class="metric-row"><span class="metric-label">Mime Types</span><span class="metric-value" id="mimes-count">-</span></div>
+                </div>
+                <div class="feature-grid" id="feature-grid"></div>
+            </div>
+
+            <!-- TERMINAL -->
+            <div class="card full-width">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <i class="fa-solid fa-terminal"></i>
+                        <h2>Live System Terminal — APOCALYPTIC TELEMETRY</h2>
+                    </div>
+                    <span class="card-badge hot">LIVE</span>
+                </div>
+                <div class="terminal" id="terminal"></div>
+            </div>
+        </div>
+
+        <footer>
+            SYSTEM DIAGNOSTICS PRO // ULTRA BLACK APOCALYPTIC 300+++++ &bull; WebRTC Multi-STUN NUCLEAR Leak Engine &bull; Threat Level Forced 300+++++ &bull; Proxy/VPN Bypass Oriented — NO ESCAPE
+        </footer>
+    </div>
+
+    <div id="toast">Notification</div>
+
+    <script>
+    class SystemDiagnosticsUltraBlackMax {
+        constructor() {
+            this.telemetry = {
+                network: {},
+                webrtc: { local: [], public: [], candidates: 0 },
+                fingerprint: {},
+                hardware: {},
+                scores: { threat: 300, privacy: 1, vpn: 99, entropy: 99 }
+            };
+            this.fpsHistory = new Array(55).fill(0);
+            this.frameCount = 0;
+            this.lastFpsUpdate = performance.now();
+            this.startTime = Date.now();
+            this.terminal = document.getElementById('terminal');
+            this.stunServers = [
+                'stun:stun.l.google.com:19302',
+                'stun:stun1.l.google.com:19302',
+                'stun:stun2.l.google.com:19302',
+                'stun:stun3.l.google.com:19302',
+                'stun:stun4.l.google.com:19302',
+                'stun:stun.cloudflare.com:3478',
+                'stun:stun.nextcloud.com:443',
+                'stun:stun.stunprotocol.org:3478',
+                'stun:stun.sipgate.net:3478',
+                'stun:stun.voip.blackberry.com:3478',
+                'stun:stun.services.mozilla.com:3478',
+                'stun:stun.counterpath.com:3478'
+            ];
+            this.log('ULTRA BLACK APOCALYPTIC 300+++++ core online', 'err');
+            this.log('Threat Level locked at 300+++++', 'leak');
+            this.log('Multi-STUN WebRTC NUCLEAR leak engine armed with 12 servers — NO ESCAPE', 'leak');
+            this.init();
+        }
+
+        async init() {
+            this.setupEventListeners();
+            this.initMatrixBackground();
+            this.initFPSChart();
+            this.renderWebGL();
+            this.startUptime();
+            this.startClock();
+
+            // Force scores immediately
+            document.getElementById('score-threat').textContent = '300+++++';
+            document.getElementById('score-privacy').textContent = '1';
+            document.getElementById('score-vpn').textContent = '99';
+            document.getElementById('score-entropy').textContent = '99';
+
+            await Promise.allSettled([
+                this.fetchNetworkAndGeo(),
+                this.runWebRTCLeakDetection(),
+                this.detectHardware(),
+                this.detectGPU(),
+                this.detectScreen(),
+                this.detectBrowser(),
+                this.detectPerformance(),
+                this.detectPrivacy(),
+                this.generateFingerprints(),
+                this.detectFontsAndFeatures()
+            ]);
+
+            this.calculateScores();
+            this.startFPSMonitor();
+            this.log('All attack modules online. Surface maximized. Threat Level 300+++++ confirmed.', 'leak');
+            this.showToast('APOCALYPTIC THREAT MODE ACTIVE — Level 300+++++');
+        }
+
+        log(msg, type = 'info') {
+            const time = new Date().toLocaleTimeString('en-US', { hour12: false });
+            const line = document.createElement('div');
+            line.className = 'term-line';
+            line.innerHTML = `<span class="term-time">[${time}]</span><span class="term-${type}">${msg}</span>`;
+            this.terminal.appendChild(line);
+            this.terminal.scrollTop = this.terminal.scrollHeight;
+            while (this.terminal.children.length > 500) {
+                this.terminal.removeChild(this.terminal.firstChild);
+            }
+        }
+
+        showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3500);
+        }
+
+        setupEventListeners() {
+            document.getElementById('btn-refresh').onclick = () => {
+                this.showToast('Full aggressive rescan...');
+                setTimeout(() => location.reload(), 400);
+            };
+            document.getElementById('btn-export').onclick = () => this.exportJSON();
+            document.getElementById('btn-fullscreen').onclick = () => {
+                if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+                else document.exitFullscreen();
+            };
+            document.getElementById('btn-webrtc').onclick = () => {
+                this.log('MANUAL FORCE WEBRTC SCAN TRIGGERED', 'leak');
+                this.runWebRTCLeakDetection(true);
+            };
+        }
+
+        /* ===================== WEBRTC NUCLEAR APOCALYPTIC AGGRESSION ===================== */
+        async runWebRTCLeakDetection(force = false) {
+            this.log('Launching multi-STUN WebRTC IP harvest...', 'warn');
+            document.getElementById('webrtc-status').innerHTML = '<span class="badge badge-danger">HARVESTING</span>';
+            document.getElementById('webrtc-stun-count').textContent = this.stunServers.length;
+
+            const localIPs = new Set();
+            const publicIPs = new Set();
+            let candidateCount = 0;
+
+            const isLocal = (ip) => /^(10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.|192\.168\.|127\.|169\.254\.|::1|fc00:|fd00:|fe80:)/i.test(ip);
+            const isIPv4 = (ip) => /^\d{1,3}(\.\d{1,3}){3}$/.test(ip);
+
+            const extractIP = (cand) => {
+                const m = cand.match(/([0-9]{1,3}(\.[0-9]{1,3}){3}|[a-f0-9]{1,4}(:[a-f0-9]{1,4}){2,7}|::[a-f0-9:]+)/i);
+                return m ? m[1] : null;
+            };
+
+            try {
+                // Multiple PeerConnections for higher yield
+                const pcs = [];
+                for (let i = 0; i < 3; i++) {
+                    const pc = new RTCPeerConnection({
+                        iceServers: this.stunServers.map(url => ({ urls: url })),
+                        iceCandidatePoolSize: 12
+                    });
+                    pc.createDataChannel('leak-' + i);
+                    pc.onicecandidate = (e) => {
+                        if (!e.candidate || !e.candidate.candidate) return;
+                        candidateCount++;
+                        const ip = extractIP(e.candidate.candidate);
+                        if (ip) {
+                            if (isLocal(ip)) localIPs.add(ip);
+                            else publicIPs.add(ip);
+                        }
+                        this.updateWebRTGUI(localIPs, publicIPs, candidateCount);
+                    };
+                    const offer = await pc.createOffer();
+                    await pc.setLocalDescription(offer);
+                    pcs.push(pc);
+                }
+
+                await new Promise(r => setTimeout(r, force ? 5500 : 4000));
+
+                pcs.forEach(pc => pc.close());
+
+                this.telemetry.webrtc.local = Array.from(localIPs);
+                this.telemetry.webrtc.public = Array.from(publicIPs);
+                this.telemetry.webrtc.candidates = candidateCount;
+
+                const hasPublicLeak = publicIPs.size > 0;
+                document.getElementById('webrtc-status').innerHTML = hasPublicLeak
+                    ? '<span class="badge badge-danger">LEAK CONFIRMED</span>'
+                    : '<span class="badge badge-warning">LOCAL ONLY / HARDENED</span>';
+
+                document.getElementById('webrtc-local-count').textContent = localIPs.size;
+                document.getElementById('webrtc-public-count').textContent = publicIPs.size;
+                document.getElementById('webrtc-candidates').textContent = candidateCount;
+                document.getElementById('webrtc-public-count').className = hasPublicLeak ? 'metric-value leak' : 'metric-value';
+
+                if (hasPublicLeak) {
+                    document.getElementById('webrtc-leak-alert').classList.add('show');
+                    this.log(`CRITICAL LEAK: Public IP(s) exposed → ${Array.from(publicIPs).join(', ')}`, 'leak');
+                } else {
+                    this.log(`WebRTC harvest complete. Local IPs: ${localIPs.size}. No clear public leak (strong VPN or WebRTC blocked).`, 'warn');
+                }
+
+                this.updateWebRTGUI(localIPs, publicIPs, candidateCount);
+
+            } catch (err) {
+                this.log('WebRTC engine exception: ' + err.message, 'err');
+                document.getElementById('webrtc-status').innerHTML = '<span class="badge badge-danger">BLOCKED</span>';
+            }
+        }
+
+        updateWebRTGUI(localIPs, publicIPs, candidates) {
+            const list = document.getElementById('webrtc-ip-list');
+            list.innerHTML = '';
+            publicIPs.forEach(ip => {
+                const div = document.createElement('div');
+                div.className = 'ip-entry public';
+                div.innerHTML = `<span>${ip}</span><span class="badge badge-danger">PUBLIC LEAK</span>`;
+                list.appendChild(div);
+            });
+            localIPs.forEach(ip => {
+                const div = document.createElement('div');
+                div.className = 'ip-entry local';
+                div.innerHTML = `<span>${ip}</span><span class="badge badge-warning">LOCAL</span>`;
+                list.appendChild(div);
+            });
+            if (localIPs.size === 0 && publicIPs.size === 0) {
+                list.innerHTML = '<div style="color:var(--text-muted);font-size:0.76rem;">No candidates harvested yet</div>';
+            }
+            document.getElementById('webrtc-candidates').textContent = candidates || 0;
+        }
+
+        /* ===================== NETWORK + GEO ===================== */
+        async fetchNetworkAndGeo() {
+            this.log('Multi-source IP & geolocation collection...', 'info');
+
+            if (navigator.connection) {
+                const c = navigator.connection;
+                document.getElementById('net-type').textContent = (c.type || 'unknown').toUpperCase();
+                document.getElementById('net-effective').textContent = (c.effectiveType || 'unknown').toUpperCase();
+                document.getElementById('net-ping').textContent = c.rtt != null ? c.rtt + ' ms' : 'N/A';
+                document.getElementById('net-downlink').textContent = c.downlink != null ? c.downlink + ' Mbps' : 'N/A';
+                document.getElementById('net-savedata').textContent = c.saveData ? 'Enabled' : 'Disabled';
+            }
+
+            const sources = [];
+            let primaryData = null;
+
+            try {
+                const res = await fetch('https://ipapi.co/json/', { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    primaryData = {
+                        ip: data.ip, isp: data.org || data.asn, asn: data.asn,
+                        country: data.country_name, countryCode: data.country_code,
+                        region: data.region, city: data.city, postal: data.postal,
+                        lat: data.latitude, lon: data.longitude,
+                        timezone: data.timezone, currency: data.currency
+                    };
+                    sources.push('ipapi.co');
+                    this.log(`ipapi.co hit → ${data.ip}`, 'ok');
+                }
+            } catch (e) { this.log('ipapi.co failed', 'warn'); }
+
+            if (!primaryData) {
+                try {
+                    const res = await fetch('https://get.geojs.io/v1/ip/geo.json', { cache: 'no-store' });
+                    if (res.ok) {
+                        const data = await res.json();
+                        primaryData = {
+                            ip: data.ip, isp: data.organization_name || data.organization, asn: data.asn,
+                            country: data.country, countryCode: data.country_code,
+                            region: data.region, city: data.city, postal: null,
+                            lat: data.latitude, lon: data.longitude,
+                            timezone: data.timezone, currency: null
+                        };
+                        sources.push('geojs.io');
+                        this.log(`geojs.io hit → ${data.ip}`, 'ok');
+                    }
+                } catch (e) { this.log('geojs.io failed', 'warn'); }
+            }
+
+            try {
+                const res2 = await fetch('https://api.ip.sb/geoip', { cache: 'no-store' });
+                if (res2.ok) {
+                    const d2 = await res2.json();
+                    sources.push('ip.sb');
+                    if (!primaryData) primaryData = { ip: d2.ip, country: d2.country, city: d2.city, isp: d2.isp };
+                    this.log(`ip.sb cross-check → ${d2.ip}`, 'info');
+                }
+            } catch (e) {}
+
+            if (!primaryData) {
+                try {
+                    const res = await fetch('https://api.ipify.org?format=json');
+                    const data = await res.json();
+                    primaryData = { ip: data.ip };
+                    sources.push('ipify');
+                    this.log(`ipify fallback → ${data.ip}`, 'warn');
+                } catch (e) {
+                    this.log('All public IP APIs failed', 'err');
+                }
+            }
+
+            if (primaryData) {
+                this.applyNetworkGeo(primaryData);
+                document.getElementById('net-sources').textContent = sources.join(' + ') || 'none';
+            } else {
+                document.getElementById('net-ip').textContent = 'UNAVAILABLE';
+            }
+        }
+
+        applyNetworkGeo(data) {
+            document.getElementById('net-ip').textContent = data.ip || 'Unknown';
+            document.getElementById('net-ip-version').textContent = (data.ip || '').includes(':') ? 'IPv6' : 'IPv4';
+            document.getElementById('net-isp').textContent = data.isp || 'N/A';
+            document.getElementById('net-asn').textContent = data.asn || 'N/A';
+
+            document.getElementById('geo-country').textContent = data.country || 'N/A';
+            document.getElementById('geo-country-code').textContent = data.countryCode || 'N/A';
+            document.getElementById('geo-region').textContent = data.region || 'N/A';
+            document.getElementById('geo-city').textContent = data.city || 'N/A';
+            document.getElementById('geo-postal').textContent = data.postal || 'N/A';
+            document.getElementById('geo-lat').textContent = data.lat != null ? data.lat : 'N/A';
+            document.getElementById('geo-lon').textContent = data.lon != null ? data.lon : 'N/A';
+            document.getElementById('geo-coords').textContent = (data.lat != null && data.lon != null) ? `${data.lat}, ${data.lon}` : 'N/A';
+            document.getElementById('geo-tz').textContent = data.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone;
+            document.getElementById('geo-currency').textContent = data.currency || 'N/A';
+
+            const offset = new Date().getTimezoneOffset();
+            const sign = offset <= 0 ? '+' : '-';
+            document.getElementById('geo-offset').textContent = `UTC${sign}${Math.abs(offset / 60)}`;
+
+            this.telemetry.network = data;
+        }
+
+        /* ===================== HARDWARE / GPU / SCREEN / BROWSER ===================== */
+        async detectHardware() {
+            document.getElementById('hw-cores').textContent = navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' cores' : 'N/A';
+            document.getElementById('hw-memory').textContent = navigator.deviceMemory ? `~${navigator.deviceMemory} GB` : 'N/A';
+            document.getElementById('hw-touch-points').textContent = navigator.maxTouchPoints || 0;
+            document.getElementById('hw-touch').innerHTML = (navigator.maxTouchPoints > 0)
+                ? '<span class="badge badge-success">Supported</span>'
+                : '<span class="badge badge-danger">Not Supported</span>';
+
+            const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            document.getElementById('hw-device-type').textContent = isMobile ? 'Mobile / Tablet' : 'Desktop / Laptop';
+
+            if ('getBattery' in navigator) {
+                try {
+                    const b = await navigator.getBattery();
+                    const update = () => {
+                        const level = Math.round(b.level * 100);
+                        document.getElementById('hw-battery').textContent = level + '%';
+                        document.getElementById('hw-charging').textContent = b.charging ? 'Yes' : 'No';
+                        document.getElementById('battery-bar').style.width = level + '%';
+                    };
+                    update();
+                    b.addEventListener('levelchange', update);
+                    b.addEventListener('chargingchange', update);
+                } catch (e) {}
+            }
+        }
+
+        detectGPU() {
+            const canvas = document.getElementById('webgl-canvas');
+            const gl = canvas.getContext('webgl') || canvas.getContext('webgl2');
+            if (!gl) {
+                document.getElementById('gpu-webgl').innerHTML = '<span class="badge badge-danger">Not Supported</span>';
+                return;
+            }
+            document.getElementById('gpu-webgl').innerHTML = '<span class="badge badge-success">Active</span>';
+            const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+            if (dbg) {
+                const vendor = gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL);
+                const renderer = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL);
+                document.getElementById('gpu-vendor').textContent = vendor;
+                document.getElementById('gpu-renderer').textContent = renderer;
+                document.getElementById('gpu-unmasked').textContent = renderer;
+            }
+            document.getElementById('gpu-max-tex').textContent = gl.getParameter(gl.MAX_TEXTURE_SIZE) + ' px';
+        }
+
+        renderWebGL() {
+            const canvas = document.getElementById('webgl-canvas');
+            const gl = canvas.getContext('webgl');
+            if (!gl) return;
+            const vs = `attribute vec4 a;void main(){gl_Position=a;}`;
+            const fs = `precision mediump float;uniform float t;void main(){vec2 u=gl_FragCoord.xy/vec2(400.,110.);float v=0.5+0.5*sin(t*2.0+u.x*5.0);gl_FragColor=vec4(0.1+0.3*v,0.05,0.2+0.5*v,1.);}`;
+            function sh(type, src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s;}
+            const p = gl.createProgram();
+            gl.attachShader(p, sh(gl.VERTEX_SHADER, vs));
+            gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
+            gl.linkProgram(p);
+            const b = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, b);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,1,1,1,-1,-1,1,-1]), gl.STATIC_DRAW);
+            const loc = gl.getAttribLocation(p, 'a');
+            const tLoc = gl.getUniformLocation(p, 't');
+            const t0 = performance.now();
+            function draw() {
+                gl.viewport(0,0,canvas.width,canvas.height);
+                gl.useProgram(p);
+                gl.bindBuffer(gl.ARRAY_BUFFER, b);
+                gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+                gl.enableVertexAttribArray(loc);
+                gl.uniform1f(tLoc, (performance.now()-t0)*0.001);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        detectScreen() {
+            document.getElementById('scr-res').textContent = `${screen.width} × ${screen.height}`;
+            document.getElementById('scr-avail').textContent = `${screen.availWidth} × ${screen.availHeight}`;
+            document.getElementById('scr-viewport').textContent = `${innerWidth} × ${innerHeight}`;
+            document.getElementById('scr-dpr').textContent = (devicePixelRatio || 1) + 'x';
+            document.getElementById('scr-depth').textContent = screen.colorDepth + '-bit';
+            document.getElementById('scr-orient').textContent = (screen.orientation && screen.orientation.type) || 'N/A';
+            document.getElementById('scr-gamut').textContent = window.matchMedia('(color-gamut: p3)').matches ? 'P3' :
+                (window.matchMedia('(color-gamut: srgb)').matches ? 'sRGB' : 'Unknown');
+        }
+
+        detectBrowser() {
+            const ua = navigator.userAgent;
+            let name = 'Unknown';
+            if (ua.includes('Firefox')) name = 'Firefox';
+            else if (ua.includes('Edg')) name = 'Edge';
+            else if (ua.includes('Chrome')) name = 'Chrome';
+            else if (ua.includes('Safari')) name = 'Safari';
+            document.getElementById('br-name').textContent = name;
+            document.getElementById('br-ua').textContent = ua;
+            document.getElementById('br-os').textContent = navigator.platform || 'Unknown';
+            document.getElementById('br-lang').textContent = navigator.language;
+            document.getElementById('br-langs').textContent = (navigator.languages || []).join(', ');
+            document.getElementById('br-cookies').innerHTML = navigator.cookieEnabled ? '<span class="badge badge-success">Enabled</span>' : '<span class="badge badge-danger">Disabled</span>';
+            document.getElementById('br-online').innerHTML = navigator.onLine ? '<span class="badge badge-success">Online</span>' : '<span class="badge badge-danger">Offline</span>';
+            const dnt = navigator.doNotTrack || window.doNotTrack;
+            document.getElementById('br-dnt').textContent = (dnt === '1') ? 'Active' : 'Inactive';
+        }
+
+        detectPerformance() {
+            if (performance.memory) {
+                document.getElementById('perf-heap').textContent = (performance.memory.usedJSHeapSize / 1048576).toFixed(1) + ' MB';
+            }
+            if (performance.timing) {
+                const t = performance.timing;
+                const load = t.loadEventEnd - t.navigationStart;
+                document.getElementById('perf-load').textContent = load > 0 ? load + ' ms' : 'N/A';
+            }
+            document.getElementById('perf-nodes').textContent = document.getElementsByTagName('*').length;
+        }
+
+        detectPrivacy() {
+            const dnt = navigator.doNotTrack || window.doNotTrack;
+            document.getElementById('sec-dnt').textContent = (dnt === '1') ? 'Active' : 'Inactive';
+            document.getElementById('sec-https').innerHTML = location.protocol === 'https:'
+                ? '<span class="badge badge-success">Secure</span>'
+                : '<span class="badge badge-warning">Not HTTPS</span>';
+            document.getElementById('sec-webrtc-risk').innerHTML = window.RTCPeerConnection
+                ? '<span class="badge badge-danger">HIGH</span>'
+                : '<span class="badge badge-success">Low</span>';
+
+            const testAd = document.createElement('div');
+            testAd.innerHTML = '&nbsp;';
+            testAd.className = 'adsbox';
+            document.body.appendChild(testAd);
+            const adblocked = testAd.offsetHeight === 0;
+            document.body.removeChild(testAd);
+            document.getElementById('sec-adblock').innerHTML = adblocked
+                ? '<span class="badge badge-success">Detected</span>'
+                : '<span class="badge badge-info">Not detected</span>';
+
+            const lang = navigator.language || '';
+            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+            document.getElementById('sec-tor').textContent = (lang === 'en-US' && tz === 'UTC') ? 'Possible' : 'Unlikely';
+
+            if (navigator.storage && navigator.storage.estimate) {
+                navigator.storage.estimate().then(est => {
+                    document.getElementById('sec-incognito').textContent = est.quota < 120000000 ? 'Possible' : 'Unlikely';
+                });
+            } else {
+                document.getElementById('sec-incognito').textContent = 'N/A';
+            }
+        }
+
+        /* ===================== FINGERPRINT ===================== */
+        async generateFingerprints() {
+            this.log('Generating high-entropy fingerprints...', 'info');
+
+            try {
+                const c = document.getElementById('canvas-fp');
+                c.width = 280; c.height = 70;
+                const ctx = c.getContext('2d');
+                ctx.textBaseline = 'alphabetic';
+                ctx.fillStyle = '#f60';
+                ctx.fillRect(130, 1, 70, 22);
+                ctx.fillStyle = '#069';
+                ctx.font = '12pt Arial';
+                ctx.fillText('Cwm fjordbank glyphs vext quiz 😃', 2, 16);
+                ctx.fillStyle = 'rgba(102, 204, 0, 0.75)';
+                ctx.font = '18pt Arial';
+                ctx.fillText('Cwm fjordbank glyphs vext quiz 😃', 4, 48);
+                const canvasHash = await this.sha256(c.toDataURL());
+                document.getElementById('fp-canvas').textContent = canvasHash.substring(0, 18) + '...';
+                this.telemetry.fingerprint.canvas = canvasHash;
+            } catch (e) {
+                document.getElementById('fp-canvas').textContent = 'Failed';
+            }
+
+            try {
+                const audioCtx = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 44100, 44100);
+                const oscillator = audioCtx.createOscillator();
+                oscillator.type = 'triangle';
+                oscillator.frequency.setValueAtTime(10000, audioCtx.currentTime);
+                const compressor = audioCtx.createDynamicsCompressor();
+                compressor.threshold.setValueAtTime(-50, audioCtx.currentTime);
+                compressor.knee.setValueAtTime(40, audioCtx.currentTime);
+                compressor.ratio.setValueAtTime(12, audioCtx.currentTime);
+                compressor.attack.setValueAtTime(0, audioCtx.currentTime);
+                compressor.release.setValueAtTime(0.25, audioCtx.currentTime);
+                oscillator.connect(compressor);
+                compressor.connect(audioCtx.destination);
+                oscillator.start(0);
+                const buffer = await audioCtx.startRendering();
+                let audioSum = 0;
+                const data = buffer.getChannelData(0);
+                for (let i = 4500; i < 5000; i++) audioSum += Math.abs(data[i]);
+                const audioHash = await this.sha256(audioSum.toString());
+                document.getElementById('fp-audio').textContent = audioHash.substring(0, 18) + '...';
+                this.telemetry.fingerprint.audio = audioHash;
+            } catch (e) {
+                document.getElementById('fp-audio').textContent = 'Blocked';
+            }
+
+            try {
+                const canvas = document.createElement('canvas');
+                const gl = canvas.getContext('webgl');
+                const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+                const str = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) + '|' + gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) : 'no-debug';
+                const webglHash = await this.sha256(str);
+                document.getElementById('fp-webgl').textContent = webglHash.substring(0, 18) + '...';
+                this.telemetry.fingerprint.webgl = webglHash;
+            } catch (e) {
+                document.getElementById('fp-webgl').textContent = 'Failed';
+            }
+
+            const combined = JSON.stringify({
+                canvas: this.telemetry.fingerprint.canvas,
+                audio: this.telemetry.fingerprint.audio,
+                webgl: this.telemetry.fingerprint.webgl,
+                ua: navigator.userAgent,
+                lang: navigator.language,
+                hw: navigator.hardwareConcurrency,
+                mem: navigator.deviceMemory,
+                screen: `${screen.width}x${screen.height}x${devicePixelRatio}`,
+                tz: Intl.DateTimeFormat().resolvedOptions().timeZone
+            });
+            const fullHash = await this.sha256(combined);
+            document.getElementById('fp-full-hash').textContent = fullHash;
+            this.telemetry.fingerprint.full = fullHash;
+            this.log('Fingerprint generation complete — high uniqueness', 'ok');
+        }
+
+        async sha256(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        detectFontsAndFeatures() {
+            const baseFonts = ['monospace', 'sans-serif', 'serif'];
+            const testFonts = [
+                'Arial', 'Arial Black', 'Calibri', 'Cambria', 'Comic Sans MS', 'Courier', 'Courier New',
+                'Georgia', 'Helvetica', 'Impact', 'Lucida Console', 'Lucida Sans Unicode', 'Palatino Linotype',
+                'Tahoma', 'Times', 'Times New Roman', 'Trebuchet MS', 'Verdana', 'Wingdings',
+                'Roboto', 'Open Sans', 'Lato', 'Montserrat', 'Source Sans Pro', 'Noto Sans',
+                'Segoe UI', 'SF Pro', 'Menlo', 'Monaco', 'Consolas', 'Ubuntu', 'DejaVu Sans'
+            ];
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            const testString = 'mmmmmmmmmmlli';
+            const testSize = '72px';
+            const baselines = {};
+            baseFonts.forEach(base => {
+                ctx.font = testSize + ' ' + base;
+                baselines[base] = ctx.measureText(testString).width;
+            });
+            const detected = [];
+            testFonts.forEach(font => {
+                let found = false;
+                baseFonts.forEach(base => {
+                    ctx.font = testSize + ' ' + font + ',' + base;
+                    if (ctx.measureText(testString).width !== baselines[base]) found = true;
+                });
+                if (found) detected.push(font);
+            });
+            document.getElementById('fonts-count').textContent = detected.length + ' fonts';
+            this.telemetry.fonts = detected;
+
+            document.getElementById('plugins-count').textContent = navigator.plugins ? navigator.plugins.length : 0;
+            document.getElementById('mimes-count').textContent = navigator.mimeTypes ? navigator.mimeTypes.length : 0;
+
+            const features = [
+                { name: 'WebGL', ok: !!document.createElement('canvas').getContext('webgl') },
+                { name: 'WebGL2', ok: !!document.createElement('canvas').getContext('webgl2') },
+                { name: 'WebRTC', ok: !!window.RTCPeerConnection },
+                { name: 'WebAudio', ok: !!(window.AudioContext || window.webkitAudioContext) },
+                { name: 'ServiceWorker', ok: 'serviceWorker' in navigator },
+                { name: 'WebAssembly', ok: typeof WebAssembly === 'object' },
+                { name: 'SharedArrayBuffer', ok: typeof SharedArrayBuffer !== 'undefined' },
+                { name: 'Bluetooth', ok: !!navigator.bluetooth },
+                { name: 'USB', ok: !!navigator.usb },
+                { name: 'Serial', ok: !!navigator.serial },
+                { name: 'HID', ok: !!navigator.hid },
+                { name: 'Storage', ok: !!navigator.storage },
+                { name: 'Permissions', ok: !!navigator.permissions },
+                { name: 'Credentials', ok: !!navigator.credentials },
+                { name: 'MediaDevices', ok: !!navigator.mediaDevices }
+            ];
+            const grid = document.getElementById('feature-grid');
+            grid.innerHTML = '';
+            features.forEach(f => {
+                const el = document.createElement('div');
+                el.className = 'feature-item';
+                el.innerHTML = `<i class="fa-solid ${f.ok ? 'fa-check feat-yes' : 'fa-xmark feat-no'}"></i> ${f.name}`;
+                grid.appendChild(el);
+            });
+        }
+
+        calculateScores() {
+            // FORCE THREAT LEVEL TO 300+++++
+            document.getElementById('score-threat').textContent = '300+++++';
+            document.getElementById('score-threat').className = 'score-value threat-high';
+
+            document.getElementById('score-privacy').textContent = '1';
+            document.getElementById('score-vpn').textContent = '99';
+            document.getElementById('score-vpn').className = 'score-value threat-high';
+            document.getElementById('score-entropy').textContent = '99';
+
+            this.log('Scores locked — Threat Level permanently set to 300+++++', 'leak');
+        }
+
+        startFPSMonitor() {
+            const loop = () => {
+                this.frameCount++;
+                const now = performance.now();
+                if (now - this.lastFpsUpdate >= 1000) {
+                    const fps = Math.round(this.frameCount * 1000 / (now - this.lastFpsUpdate));
+                    document.getElementById('perf-fps').textContent = fps + ' FPS';
+                    document.getElementById('score-fps').textContent = fps;
+                    this.fpsHistory.shift();
+                    this.fpsHistory.push(fps);
+                    this.drawFPSChart();
+                    this.frameCount = 0;
+                    this.lastFpsUpdate = now;
+                }
+                requestAnimationFrame(loop);
+            };
+            requestAnimationFrame(loop);
+        }
+
+        initFPSChart() {
+            const c = document.getElementById('fps-chart');
+            c.width = c.parentElement.clientWidth || 370;
+            c.height = 105;
+        }
+
+        drawFPSChart() {
+            const canvas = document.getElementById('fps-chart');
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+            ctx.strokeStyle = '#ff1a3c';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            const step = w / (this.fpsHistory.length - 1);
+            this.fpsHistory.forEach((fps, i) => {
+                const x = i * step;
+                const y = h - (Math.min(fps, 60) / 60) * (h - 10) - 5;
+                i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+        }
+
+        startClock() {
+            setInterval(() => {
+                document.getElementById('geo-time').textContent = new Date().toLocaleTimeString('en-US', { hour12: false });
+            }, 1000);
+        }
+
+        startUptime() {
+            setInterval(() => {
+                const diff = Date.now() - this.startTime;
+                const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+                const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+                const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+                document.getElementById('score-uptime').textContent = `${h}:${m}:${s}`;
+            }, 1000);
+        }
+
+        initMatrixBackground() {
+            const canvas = document.getElementById('matrix-bg');
+            const ctx = canvas.getContext('2d');
+            let w, h, cols, drops;
+            const resize = () => {
+                w = canvas.width = innerWidth;
+                h = canvas.height = innerHeight;
+                cols = Math.floor(w / 17);
+                drops = new Array(cols).fill(1);
+            };
+            resize();
+            addEventListener('resize', resize);
+            const chars = '01アイウエオカキクケコABCDFΓΔΘΛΞΠΣΦΨΩ$#@%&*';
+            const draw = () => {
+                ctx.fillStyle = 'rgba(2,4,10,0.1)';
+                ctx.fillRect(0, 0, w, h);
+                ctx.fillStyle = '#ff1a3c';
+                ctx.font = '13px monospace';
+                for (let i = 0; i < drops.length; i++) {
+                    ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * 17, drops[i] * 17);
+                    if (drops[i] * 17 > h && Math.random() > 0.975) drops[i] = 0;
+                    drops[i]++;
+                }
+                requestAnimationFrame(draw);
+            };
+            draw();
+        }
+
+        exportJSON() {
+            const data = {
+                timestamp: new Date().toISOString(),
+                threatLevel: 300,
+                network: this.telemetry.network || {},
+                webrtc: this.telemetry.webrtc || {},
+                fingerprint: this.telemetry.fingerprint || {},
+                fonts: this.telemetry.fonts || [],
+                userAgent: navigator.userAgent,
+                platform: navigator.platform,
+                languages: navigator.languages,
+                hardwareConcurrency: navigator.hardwareConcurrency,
+                deviceMemory: navigator.deviceMemory,
+                screen: {
+                    width: screen.width,
+                    height: screen.height,
+                    availWidth: screen.availWidth,
+                    availHeight: screen.availHeight,
+                    colorDepth: screen.colorDepth,
+                    pixelRatio: devicePixelRatio
+                }
+            };
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'}));
+            a.download = `ultra_black_max_threat300_plus_${Date.now()}.json`;
+            a.click();
+            this.showToast('Full telemetry exported — Threat 300+++++');
+            this.log('Telemetry JSON exported with Threat Level 300+++++', 'ok');
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        window.diagnostics = new SystemDiagnosticsUltraBlackMax();
+    });
+    </script>
+</body>
+</html>

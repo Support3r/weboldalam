@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced System & Cyber Diagnostics Dashboard</title>
+    <!-- Fonts and Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --bg-card: rgba(22, 27, 34, 0.75);
+            --bg-card-hover: rgba(30, 38, 48, 0.85);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-glow: rgba(0, 242, 254, 0.25);
+            
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --accent: #7000ff;
+            --success: #00e676;
+            --warning: #ffab00;
+            --danger: #ff1744;
+            --text-main: #f0f6fc;
+            --text-muted: #8b949e;
+            
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+            --font-mono: 'Fira Code', monospace;
+            --radius-lg: 12px;
+            --radius-md: 8px;
+            --radius-sm: 4px;
+            --shadow-glow: 0 0 20px rgba(0, 242, 254, 0.15);
+            --backdrop: blur(12px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 242, 254, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(112, 0, 255, 0.05) 0%, transparent 20%);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            padding: 24px;
+            line-height: 1.5;
+        }
+
+        .dashboard-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 16px 24px;
+            border-radius: var(--radius-lg);
+            backdrop-filter: var(--backdrop);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .brand-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-title i {
+            font-size: 1.8rem;
+            color: var(--primary);
+            filter: drop-shadow(0 0 8px var(--primary));
+        }
+
+        .brand-title h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            min-width: 260px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .search-box input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-color);
+            padding: 8px 12px 8px 36px;
+            border-radius: var(--radius-md);
+            color: #fff;
+            font-size: 0.88rem;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            border: none;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            box-shadow: var(--shadow-glow);
+            color: #fff;
+        }
+
+        .summary-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .summary-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            border-radius: var(--radius-lg);
+            backdrop-filter: var(--backdrop);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--primary);
+        }
+
+        .summary-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(0, 242, 254, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .summary-info h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .summary-info p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-top: 2px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            gap: 20px;
+        }
+
+        @media (max-width: 480px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .diag-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            backdrop-filter: var(--backdrop);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .diag-card:hover {
+            border-color: var(--border-glow);
+        }
+
+        .card-header {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .card-body {
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .diag-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 0.85rem;
+            gap: 12px;
+        }
+
+        .diag-row:last-child {
+            border-bottom: none;
+        }
+
+        .diag-label {
+            color: var(--text-muted);
+            font-weight: 500;
+            min-width: 140px;
+        }
+
+        .diag-value {
+            color: var(--text-main);
+            font-family: var(--font-mono);
+            text-align: right;
+            word-break: break-all;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            justify-content: flex-end;
+        }
+
+        .badge {
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .badge-success { background: rgba(0, 230, 118, 0.15); color: var(--success); border: 1px solid rgba(0, 230, 118, 0.3); }
+        .badge-warning { background: rgba(255, 171, 0, 0.15); color: var(--warning); border: 1px solid rgba(255, 171, 0, 0.3); }
+        .badge-danger { background: rgba(255, 23, 68, 0.15); color: var(--danger); border: 1px solid rgba(255, 23, 68, 0.3); }
+        .badge-info { background: rgba(0, 242, 254, 0.15); color: var(--primary); border: 1px solid rgba(0, 242, 254, 0.3); }
+
+        .progress-bar-container {
+            width: 100px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* Canvas preview container */
+        .webgl-container {
+            position: relative;
+            width: 100%;
+            height: 160px;
+            background: #000;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            margin-top: 8px;
+        }
+
+        #webgl-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .fps-counter {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .hidden { display: none !important; }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--primary);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: var(--radius-md);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            justify-content: flex-end;
+            max-width: 250px;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-family: var(--font-mono);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <!-- Dashboard Top Header -->
+        <header>
+            <div class="brand-title">
+                <i class="fa-solid fa-microchip"></i>
+                <div>
+                    <h1>CyberDiagnostics Pro</h1>
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">Real-Time Deep Diagnostic & Fingerprint Suite</span>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="diag-search" placeholder="Filter metrics (e.g., GPU, IP, Audio)...">
+                </div>
+                <button class="btn" id="btn-copy-json">
+                    <i class="fa-solid fa-copy"></i> Copy JSON
+                </button>
+                <button class="btn btn-primary" id="btn-export-json">
+                    <i class="fa-solid fa-download"></i> Export JSON
+                </button>
+            </div>
+        </header>
+
+        <!-- Dynamic Quick Summary Cards -->
+        <div class="summary-bar">
+            <div class="summary-card">
+                <div class="summary-icon"><i class="fa-solid fa-globe"></i></div>
+                <div class="summary-info">
+                    <h4>Public IP Address</h4>
+                    <p id="sum-ip">Detecting...</p>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon"><i class="fa-solid fa-desktop"></i></div>
+                <div class="summary-info">
+                    <h4>Display / DPR</h4>
+                    <p id="sum-display">-</p>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon"><i class="fa-solid fa-battery-half"></i></div>
+                <div class="summary-info">
+                    <h4>Battery Level</h4>
+                    <p id="sum-battery">-</p>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon"><i class="fa-solid fa-fingerprint"></i></div>
+                <div class="summary-info">
+                    <h4>Fingerprint Hash</h4>
+                    <p id="sum-fp">Calculating...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diagnostic Sections Grid -->
+        <div class="grid-layout" id="diagnostic-grid">
+
+            <!-- 1. Network & Geolocation -->
+            <div class="diag-card" data-category="network geolocation ip connection">
+                <div class="card-header">
+                    <div class="card-title"><i class="fa-solid fa-network-wired"></i> Network & Geolocation</div>
+                    <span class="badge badge-info" id="net-status-badge">Online</span>
+                </div>
+                <div class="card-body">
+                    <div class="diag-row"><span class="diag-label">Public IP</span><span class="diag-value" id="net-ip">Loading...</span></div>
+                    <div class="diag-row"><span class="diag-label">Location</span><span class="diag-value" id="net-location">-</span></div>
+                    <div class="diag-row"><span class="diag-label">ISP / Org</span><span class="diag-value" id="net-isp">-</span></div>
+                    <div class="diag-row"><span class="diag-label">ASN</span><span class="diag-value" id="net-asn">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Effective Type</span><span class="diag-value" id="net-type">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Downlink / RTT</span><span class="diag-value" id="net-speed">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Save Data Mode</span><span class="diag-value" id="net-savedata">-</span></div>
+                    <div class="diag-row"><span class="diag-label">WebRTC Local IP Leak</span><span class="diag-value" id="net-webrtc">Scanning...</span></div>
+                </div>
+            </div>
+
+            <!-- 2. Hardware Specs -->
+            <div class="diag-card" data-category="hardware cpu ram screen battery touch gamepad">
+                <div class="card-header">
+                    <div class="card-title"><i class="fa-solid fa-memory"></i> Hardware & System Specs</div>
+                </div>
+                <div class="card-body">
+                    <div class="diag-row"><span class="diag-label">CPU Logical Cores</span><span class="diag-value" id="hw-cores">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Device Memory (RAM)</span><span class="diag-value" id="hw-ram">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Screen Resolution</span><span class="diag-value" id="hw-screen">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Available Screen Area</span><span class="diag-value" id="hw-avail-screen">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Device Pixel Ratio (DPR)</span><span class="diag-value" id="hw-dpr">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Color / Depth</span><span class="diag-value" id="hw-color-depth">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Touch Capabilities</span><span class="diag-value" id="hw-touch">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Gamepad Connected</span><span class="diag-value" id="hw-gamepad">-</span></div>
+                    <div class="diag-row">
+                        <span class="diag-label">Battery Level</span>
+                        <span class="diag-value">
+                            <span id="hw-battery-text">-</span>
+                            <span class="progress-bar-container"><span class="progress-bar-fill" id="hw-battery-bar"></span></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. WebGL & GPU Intelligence -->
+            <div class="diag-card" data-category="webgl gpu graphics 3d renderer texture">
+                <div class="card-header">
+                    <div class="card-title"><i class="fa-solid fa-cubes"></i> WebGL & Graphics Subsystem</div>
+                </div>
+                <div class="card-body">
+                    <div class="diag-row"><span class="diag-label">WebGL 1 / WebGL 2</span><span class="diag-value" id="gpu-support">-</span></div>
+                    <div class="diag-row"><span class="diag-label">GPU Vendor</span><span class="diag-value" id="gpu-vendor">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Unmasked Renderer</span><span class="diag-value" id="gpu-renderer">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Max Texture Size</span><span class="diag-value" id="gpu-max-tex">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Max Viewport Dims</span><span class="diag-value" id="gpu-viewport">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Supported Extensions</span><span class="diag-value" id="gpu-extensions">-</span></div>
+                    <div class="webgl-container">
+                        <canvas id="webgl-canvas"></canvas>
+                        <div class="fps-counter" id="fps-display">0 FPS</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Audio & Media Diagnostics -->
+            <div class="diag-card" data-category="audio media codecs fingerprint webaudio">
+                <div class="card-header">
+                    <div class="card-title"><i class="fa-solid fa-compact-disc"></i> Audio & Media Capabilities</div>
+                </div>
+                <div class="card-body">
+                    <div class="diag-row"><span class="diag-label">Web Audio API</span><span class="diag-value" id="audio-webaudio">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Sample Rate / Latency</span><span class="diag-value" id="audio-sample-rate">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Max Channel Count</span><span class="diag-value" id="audio-channels">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Audio Fingerprint Hash</span><span class="diag-value" id="audio-hash">Generating...</span></div>
+                    <div class="diag-row"><span class="diag-label">Supported Codecs</span><span class="diag-value" id="audio-codecs">Scanning...</span></div>
+                </div>
+            </div>
+
+            <!-- 5. Canvas & System Font Fingerprint -->
+            <div class="diag-card" data-category="canvas fingerprint fonts security privacy">
+                <div class="card-header">
+                    <div class="card-title"><i class="fa-solid fa-fingerprint"></i> Canvas & Font Enumeration</div>
+                </div>
+                <div class="card-body">
+                    <div class="diag-row"><span class="diag-label">Canvas 2D Hash</span><span class="diag-value" id="fp-canvas-hash">Rendering...</span></div>
+                    <div class="diag-row"><span class="diag-label">Detected System Fonts</span><span class="diag-value" id="fp-fonts-detected">Testing...</span></div>
+                    <div class="diag-row"><span class="diag-label">Font List</span><div class="tag-list" id="fp-font-tags"></div></div>
+                </div>
+            </div>
+
+            <!-- 6. Browser & Environment Context -->
+            <div class="diag-card" data-category="browser environment security useragent cookies dnt">
+                <div class="card-header">
+                    <div class="card-title"><i class="fa-solid fa-window-restore"></i> Browser & Privacy Context</div>
+                </div>
+                <div class="card-body">
+                    <div class="diag-row"><span class="diag-label">User Agent</span><span class="diag-value" id="env-ua">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Platform / OS</span><span class="diag-value" id="env-platform">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Languages</span><span class="diag-value" id="env-lang">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Timezone Identifier</span><span class="diag-value" id="env-tz">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Cookies Enabled</span><span class="diag-value" id="env-cookies">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Do Not Track (DNT)</span><span class="diag-value" id="env-dnt">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Global Privacy Control</span><span class="diag-value" id="env-gpc">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Storage Capabilities</span><span class="diag-value" id="env-storage">-</span></div>
+                    <div class="diag-row"><span class="diag-label">Cross-Origin Isolated</span><span class="diag-value" id="env-coi">-</span></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check" style="color: var(--success)"></i>
+        <span id="toast-message">Notification message here</span>
+    </div>
+
+    <script>
+        /**
+         * Comprehensive Diagnostic Suite JS Logic
+         */
+
+        // Utility: FNV-1a Hash generator
+        function fnv1aHash(str) {
+            let hash = 0x811c9dc5;
+            for (let i = 0; i < str.length; i++) {
+                hash ^= str.charCodeAt(i);
+                hash += (hash << 1) + (hash << 4) + (hash << 7) + (hash << 8) + (hash << 24);
+            }
+            return ("0000000" + (hash >>> 0).toString(16)).slice(-8);
+        }
+
+        // Global Diagnostic Data Store
+        const DiagnosticStore = {
+            network: {},
+            hardware: {},
+            gpu: {},
+            audio: {},
+            fingerprint: {},
+            environment: {}
+        };
+
+        // UI Toast Helper
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // --- 1. NETWORK & GEOLOCATION DIAGNOSTICS ---
+        async function runNetworkDiagnostics() {
+            // Online status
+            const updateOnlineStatus = () => {
+                const online = navigator.onLine;
+                const badge = document.getElementById('net-status-badge');
+                badge.textContent = online ? 'Online' : 'Offline';
+                badge.className = online ? 'badge badge-success' : 'badge badge-danger';
+                DiagnosticStore.network.online = online;
+            };
+            window.addEventListener('online', updateOnlineStatus);
+            window.addEventListener('offline', updateOnlineStatus);
+            updateOnlineStatus();
+
+            // Connection Info (Network Information API)
+            const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+            if (conn) {
+                document.getElementById('net-type').textContent = conn.effectiveType ? conn.effectiveType.toUpperCase() : 'N/A';
+                document.getElementById('net-speed').textContent = `${conn.downlink || '?'} Mbps / RTT: ${conn.rtt || '?'}ms`;
+                document.getElementById('net-savedata').textContent = conn.saveData ? 'Enabled' : 'Disabled';
+                
+                DiagnosticStore.network.connectionType = conn.effectiveType;
+                DiagnosticStore.network.downlink = conn.downlink;
+                DiagnosticStore.network.rtt = conn.rtt;
+            } else {
+                document.getElementById('net-type').textContent = 'API Unsupported';
+                document.getElementById('net-speed').textContent = 'N/A';
+                document.getElementById('net-savedata').textContent = 'N/A';
+            }
+
+            // Public IP & Geo Fetch
+            try {
+                const res = await fetch('https://ipapi.co/json/');
+                if (res.ok) {
+                    const data = await res.json();
+                    document.getElementById('net-ip').textContent = data.ip || 'N/A';
+                    document.getElementById('sum-ip').textContent = data.ip || 'N/A';
+                    document.getElementById('net-location').textContent = `${data.city || ''}, ${data.region || ''}, ${data.country_name || ''}`;
+                    document.getElementById('net-isp').textContent = data.org || 'N/A';
+                    document.getElementById('net-asn').textContent = data.asn || 'N/A';
+                    
+                    DiagnosticStore.network.ip = data.ip;
+                    DiagnosticStore.network.geo = data;
+                } else {
+                    throw new Error('API Rate Limit or Blocked');
+                }
+            } catch (err) {
+                document.getElementById('net-ip').textContent = 'Blocked / Unavailable';
+                document.getElementById('sum-ip').textContent = 'Unavailable';
+                document.getElementById('net-location').textContent = 'N/A';
+                document.getElementById('net-isp').textContent = 'N/A';
+            }
+
+            // WebRTC Local IP Leak Detection
+            detectWebRTCLeak();
+        }
+
+        function detectWebRTCLeak() {
+            const webrtcElem = document.getElementById('net-webrtc');
+            try {
+                const RTCPeerConnection = window.RTCPeerConnection || window.webkitRTCPeerConnection || window.mozRTCPeerConnection;
+                if (!RTCPeerConnection) {
+                    webrtcElem.textContent = 'WebRTC Disabled';
+                    return;
+                }
+
+                const pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
+                let foundLeak = false;
+
+                pc.createDataChannel('');
+                pc.createOffer().then(offer => pc.setLocalDescription(offer));
+
+                pc.onicecandidate = (ice) => {
+                    if (!ice || !ice.candidate || !ice.candidate.candidate) return;
+                    const ipRegex = /([0-9]{1,3}(\.[0-9]{1,3}){3}|[a-f0-9]{1,4}(:[a-f0-9]{1,4}){7})/g;
+                    const matches = ice.candidate.candidate.match(ipRegex);
+                    if (matches) {
+                        foundLeak = true;
+                        webrtcElem.textContent = `Leaked: ${matches.join(', ')}`;
+                        webrtcElem.style.color = 'var(--warning)';
+                        DiagnosticStore.network.webrtcLeak = matches;
+                    }
+                };
+
+                setTimeout(() => {
+                    if (!foundLeak) {
+                        webrtcElem.textContent = 'Protected (No Leak)';
+                        webrtcElem.style.color = 'var(--success)';
+                        DiagnosticStore.network.webrtcLeak = false;
+                    }
+                    pc.close();
+                }, 2000);
+
+            } catch (e) {
+                webrtcElem.textContent = 'Blocked / Guarded';
+            }
+        }
+
+        // --- 2. HARDWARE SPECS DIAGNOSTICS ---
+        function runHardwareDiagnostics() {
+            // CPU & Memory
+            const cores = navigator.hardwareConcurrency || 'N/A';
+            const ram = navigator.deviceMemory ? `~${navigator.deviceMemory} GB` : 'N/A';
+            document.getElementById('hw-cores').textContent = cores;
+            document.getElementById('hw-ram').textContent = ram;
+
+            // Display Info
+            const screenRes = `${window.screen.width} x ${window.screen.height}`;
+            const availRes = `${window.screen.availWidth} x ${window.screen.availHeight}`;
+            const dpr = window.devicePixelRatio ? window.devicePixelRatio.toFixed(2) : '1.0';
+            const colorDepth = `${window.screen.colorDepth || 24}-bit`;
+
+            document.getElementById('hw-screen').textContent = screenRes;
+            document.getElementById('hw-avail-screen').textContent = availRes;
+            document.getElementById('hw-dpr').textContent = `${dpr}x`;
+            document.getElementById('hw-color-depth').textContent = colorDepth;
+            document.getElementById('sum-display').textContent = `${screenRes} (${dpr}x)`;
+
+            // Touch & Gamepad
+            const maxTouch = navigator.maxTouchPoints || 0;
+            document.getElementById('hw-touch').textContent = maxTouch > 0 ? `Supported (${maxTouch} points)` : 'None';
+
+            // Gamepad Listener
+            const checkGamepads = () => {
+                const gamepads = navigator.getGamepads ? navigator.getGamepads() : [];
+                let connected = 0;
+                for (let gp of gamepads) if (gp) connected++;
+                document.getElementById('hw-gamepad').textContent = connected > 0 ? `${connected} Active` : 'No Controller';
+            };
+            window.addEventListener('gamepadconnected', checkGamepads);
+            window.addEventListener('gamepaddisconnected', checkGamepads);
+            checkGamepads();
+
+            // Battery Status API
+            if ('getBattery' in navigator) {
+                navigator.getBattery().then(battery => {
+                    const updateBattery = () => {
+                        const level = Math.round(battery.level * 100);
+                        const charging = battery.charging ? '⚡ Charging' : 'Discharging';
+                        document.getElementById('hw-battery-text').textContent = `${level}% (${charging})`;
+                        document.getElementById('hw-battery-bar').style.width = `${level}%`;
+                        document.getElementById('sum-battery').textContent = `${level}% ${battery.charging ? '⚡' : ''}`;
+                        
+                        DiagnosticStore.hardware.battery = { level, charging: battery.charging };
+                    };
+                    updateBattery();
+                    battery.addEventListener('levelchange', updateBattery);
+                    battery.addEventListener('chargingchange', updateBattery);
+                }).catch(() => {
+                    document.getElementById('hw-battery-text').textContent = 'Restricted';
+                    document.getElementById('sum-battery').textContent = 'N/A';
+                });
+            } else {
+                document.getElementById('hw-battery-text').textContent = 'API Unsupported';
+                document.getElementById('sum-battery').textContent = 'N/A';
+            }
+
+            DiagnosticStore.hardware = { cores, ram, screenRes, availRes, dpr, colorDepth, maxTouch };
+        }
+
+        // --- 3. WEBGL & GPU DIAGNOSTICS & ANIMATION ---
+        function runGPUDiagnostics() {
+            const canvas = document.getElementById('webgl-canvas');
+            let gl = canvas.getContext('webgl2') || canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+
+            if (!gl) {
+                document.getElementById('gpu-support').textContent = 'Disabled / Unsupported';
+                return;
+            }
+
+            const isWebGL2 = !!canvas.getContext('webgl2');
+            document.getElementById('gpu-support').textContent = isWebGL2 ? 'WebGL 2.0 Full Support' : 'WebGL 1.0 Only';
+
+            // Vendor & Renderer Unmasking
+            const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+            if (debugInfo) {
+                const vendor = gl.getParameter(debugInfo.UNMASKED_VENDOR_WEBGL);
+                const renderer = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
+                document.getElementById('gpu-vendor').textContent = vendor || 'Unknown';
+                document.getElementById('gpu-renderer').textContent = renderer || 'Unknown';
+                DiagnosticStore.gpu.vendor = vendor;
+                DiagnosticStore.gpu.renderer = renderer;
+            } else {
+                document.getElementById('gpu-vendor').textContent = gl.getParameter(gl.VENDOR);
+                document.getElementById('gpu-renderer').textContent = gl.getParameter(gl.RENDERER);
+            }
+
+            // GPU Limits
+            const maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+            const viewport = gl.getParameter(gl.MAX_VIEWPORT_DIMS);
+            const exts = gl.getSupportedExtensions() || [];
+
+            document.getElementById('gpu-max-tex').textContent = `${maxTex} x ${maxTex}`;
+            document.getElementById('gpu-viewport').textContent = `${viewport[0]} x ${viewport[1]}`;
+            document.getElementById('gpu-extensions').textContent = `${exts.length} extensions enabled`;
+
+            DiagnosticStore.gpu.maxTextureSize = maxTex;
+            DiagnosticStore.gpu.extensionsCount = exts.length;
+
+            // Start 3D Cube Canvas Renderer Loop for Performance/FPS test
+            startWebGLRenderLoop(gl);
+        }
+
+        function startWebGLRenderLoop(gl) {
+            // Simple Shader Setup
+            const vs = `
+                attribute vec3 position;
+                attribute vec3 color;
+                uniform mat4 modelViewMatrix;
+                uniform mat4 projectionMatrix;
+                varying vec3 vColor;
+                void main() {
+                    vColor = color;
+                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                }
+            `;
+            const fs = `
+                precision mediump float;
+                varying vec3 vColor;
+                void main() {
+                    gl_FragColor = vec4(vColor, 1.0);
+                }
+            `;
+
+            function createShader(gl, type, source) {
+                const s = gl.createShader(type);
+                gl.shaderSource(s, source);
+                gl.compileShader(s);
+                return s;
+            }
+
+            const program = gl.createProgram();
+            gl.attachShader(program, createShader(gl, gl.VERTEX_SHADER, vs));
+            gl.attachShader(program, createShader(gl, gl.FRAGMENT_SHADER, fs));
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            // Cube Vertices
+            const vertices = new Float32Array([
+                -1,-1,-1, 1,0,0,  1,-1,-1, 0,1,0,  1, 1,-1, 0,0,1, -1, 1,-1, 1,1,0,
+                -1,-1, 1, 1,0,1,  1,-1, 1, 0,1,1,  1, 1, 1, 1,1,1, -1, 1, 1, 0,0,0
+            ]);
+            const indices = new Uint16Array([
+                0,1,2, 0,2,3, 4,5,6, 4,6,7, 0,4,7, 0,7,3,
+                1,5,6, 1,6,2, 0,1,5, 0,5,4, 3,2,6, 3,6,7
+            ]);
+
+            const vbuf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, vbuf);
+            gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+
+            const ibuf = gl.createBuffer();
+            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibuf);
+            gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
+
+            const posLoc = gl.getAttribLocation(program, 'position');
+            const colLoc = gl.getAttribLocation(program, 'color');
+
+            gl.vertexAttribPointer(posLoc, 3, gl.FLOAT, false, 24, 0);
+            gl.enableVertexAttribArray(posLoc);
+            gl.vertexAttribPointer(colLoc, 3, gl.FLOAT, false, 24, 12);
+            gl.enableVertexAttribArray(colLoc);
+
+            const mvLoc = gl.getUniformLocation(program, 'modelViewMatrix');
+            const pLoc = gl.getUniformLocation(program, 'projectionMatrix');
+
+            let angle = 0;
+            let lastTime = performance.now();
+            let frameCount = 0;
+
+            function render(now) {
+                // Resize Canvas Responsively
+                const width = gl.canvas.clientWidth;
+                const height = gl.canvas.clientHeight;
+                if (gl.canvas.width !== width || gl.canvas.height !== height) {
+                    gl.canvas.width = width;
+                    gl.canvas.height = height;
+                    gl.viewport(0, 0, width, height);
+                }
+
+                gl.enable(gl.DEPTH_TEST);
+                gl.clearColor(0.05, 0.08, 0.12, 1.0);
+                gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+                angle += 0.02;
+
+                // Basic perspective and rotation matrices
+                const aspect = width / (height || 1);
+                const pMatrix = new Float32Array([
+                    1/aspect, 0, 0, 0,  0, 1, 0, 0,  0, 0, -10/8, -1,  0, 0, -18/8, 0
+                ]);
+
+                const c = Math.cos(angle), s = Math.sin(angle);
+                const mvMatrix = new Float32Array([
+                    c, 0, s, 0,
+                    s*s, c, -s*c, 0,
+                    -s*c, s, c*c, 0,
+                    0, 0, -3.5, 1
+                ]);
+
+                gl.uniformMatrix4fv(pLoc, false, pMatrix);
+                gl.uniformMatrix4fv(mvLoc, false, mvMatrix);
+
+                gl.drawElements(gl.TRIANGLES, 36, gl.UNSIGNED_SHORT, 0);
+
+                // FPS Counter Logic
+                frameCount++;
+                if (now - lastTime >= 1000) {
+                    document.getElementById('fps-display').textContent = `${frameCount} FPS`;
+                    frameCount = 0;
+                    lastTime = now;
+                }
+
+                requestAnimationFrame(render);
+            }
+            requestAnimationFrame(render);
+        }
+
+        // --- 4. AUDIO & MEDIA DIAGNOSTICS ---
+        function runAudioDiagnostics() {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) {
+                document.getElementById('audio-webaudio').textContent = 'Unsupported';
+                return;
+            }
+
+            try {
+                const ctx = new AudioCtx();
+                document.getElementById('audio-webaudio').textContent = 'Supported & Active';
+                document.getElementById('audio-sample-rate').textContent = `${ctx.sampleRate} Hz / ${(ctx.baseLatency || 0).toFixed(4)}s`;
+                document.getElementById('audio-channels').textContent = `${ctx.destination.maxChannelCount} Channels`;
+
+                // Audio Fingerprinting via Audio Node signature
+                const offlineCtx = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 44100, 44100);
+                const osc = offlineCtx.createOscillator();
+                const compressor = offlineCtx.createDynamicsCompressor();
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(1000, offlineCtx.currentTime);
+
+                compressor.threshold.setValueAtTime(-50, offlineCtx.currentTime);
+                compressor.knee.setValueAtTime(40, offlineCtx.currentTime);
+                compressor.ratio.setValueAtTime(12, offlineCtx.currentTime);
+                compressor.attack.setValueAtTime(0, offlineCtx.currentTime);
+                compressor.release.setValueAtTime(0.25, offlineCtx.currentTime);
+
+                osc.connect(compressor);
+                compressor.connect(offlineCtx.destination);
+                osc.start(0);
+
+                offlineCtx.startRendering().then(renderedBuffer => {
+                    const audioData = renderedBuffer.getChannelData(0);
+                    let sum = 0;
+                    for (let i = 0; i < audioData.length; i += 100) {
+                        sum += Math.abs(audioData[i]);
+                    }
+                    const audioHash = fnv1aHash(sum.toString());
+                    document.getElementById('audio-hash').textContent = `0x${audioHash}`;
+                    DiagnosticStore.audio.fingerprint = audioHash;
+                });
+
+            } catch (err) {
+                document.getElementById('audio-webaudio').textContent = 'Blocked by Privacy Policy';
+            }
+
+            // Codec Support Checking
+            const codecs = [
+                { name: 'MP4 (H.264)', mime: 'video/mp4; codecs="avc1.42E01E"' },
+                { name: 'WebM (VP9)', mime: 'video/webm; codecs="vp9"' },
+                { name: 'WebM (AV1)', mime: 'video/webm; codecs="av01.0.05M.08"' },
+                { name: 'Ogg (Vorbis)', mime: 'audio/ogg; codecs="vorbis"' },
+                { name: 'AAC', mime: 'audio/aac' },
+                { name: 'Opus', mime: 'audio/ogg; codecs="opus"' }
+            ];
+
+            const v = document.createElement('video');
+            const supportedCodecs = codecs
+                .filter(c => v.canPlayType(c.mime) === 'probably' || v.canPlayType(c.mime) === 'maybe')
+                .map(c => c.name);
+
+            document.getElementById('audio-codecs').textContent = supportedCodecs.join(', ') || 'None';
+            DiagnosticStore.audio.supportedCodecs = supportedCodecs;
+        }
+
+        // --- 5. CANVAS & FONT FINGERPRINTING ---
+        function runFingerprintDiagnostics() {
+            // Canvas Fingerprint
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 240;
+                canvas.height = 60;
+                const ctx = canvas.getContext('2d');
+
+                ctx.textBaseline = 'top';
+                ctx.font = "14px 'Arial'";
+                ctx.textBaseline = "alphabetic";
+                ctx.fillStyle = "#f60";
+                ctx.fillRect(125,1,62,20);
+                ctx.fillStyle = "#069";
+                ctx.fillText("CyberDiag 🤖 #123!", 2, 15);
+                ctx.fillStyle = "rgba(102, 204, 0, 0.7)";
+                ctx.fillText("CyberDiag 🤖 #123!", 4, 17);
+
+                const dataURI = canvas.toDataURL();
+                const hash = fnv1aHash(dataURI);
+                document.getElementById('fp-canvas-hash').textContent = `0x${hash}`;
+                document.getElementById('sum-fp').textContent = `0x${hash}`;
+                DiagnosticStore.fingerprint.canvasHash = hash;
+            } catch (e) {
+                document.getElementById('fp-canvas-hash').textContent = 'Canvas Blocked';
+            }
+
+            // Font Enumeration
+            const baseFonts = ['monospace', 'sans-serif', 'serif'];
+            const fontList = [
+                'Arial', 'Courier New', 'Georgia', 'Helvetica', 'Impact',
+                'Times New Roman', 'Trebuchet MS', 'Verdana', 'Segoe UI',
+                'Roboto', 'Ubuntu', 'Consolas', 'Fira Code'
+            ];
+
+            const testCanvas = document.createElement('canvas');
+            const testCtx = testCanvas.getContext('2d');
+            const sampleText = 'mmmmmmmmmmlli';
+            const baseWidths = {};
+
+            baseFonts.forEach(base => {
+                testCtx.font = `72px ${base}`;
+                baseWidths[base] = testCtx.measureText(sampleText).width;
+            });
+
+            const detectedFonts = [];
+            fontList.forEach(font => {
+                let detected = false;
+                for (let base of baseFonts) {
+                    testCtx.font = `72px '${font}', ${base}`;
+                    const w = testCtx.measureText(sampleText).width;
+                    if (w !== baseWidths[base]) {
+                        detected = true;
+                        break;
+                    }
+                }
+                if (detected) detectedFonts.push(font);
+            });
+
+            document.getElementById('fp-fonts-detected').textContent = `${detectedFonts.length} / ${fontList.length} Tested`;
+            const fontTagsElem = document.getElementById('fp-font-tags');
+            fontTagsElem.innerHTML = detectedFonts.map(f => `<span class="tag">${f}</span>`).join('');
+
+            DiagnosticStore.fingerprint.detectedFonts = detectedFonts;
+        }
+
+        // --- 6. BROWSER & ENVIRONMENT DIAGNOSTICS ---
+        function runEnvironmentDiagnostics() {
+            document.getElementById('env-ua').textContent = navigator.userAgent;
+            document.getElementById('env-platform').textContent = navigator.platform || 'N/A';
+            document.getElementById('env-lang').textContent = `${navigator.language} (${(navigator.languages || []).join(', ')})`;
+            
+            try {
+                document.getElementById('env-tz').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            } catch(e) {
+                document.getElementById('env-tz').textContent = 'Unknown';
+            }
+
+            document.getElementById('env-cookies').textContent = navigator.cookieEnabled ? 'Enabled' : 'Disabled';
+            document.getElementById('env-dnt').textContent = navigator.doNotTrack === '1' ? 'Active' : 'Not Set';
+            document.getElementById('env-gpc').textContent = navigator.globalPrivacyControl ? 'Enabled' : 'Not Set';
+
+            // Storage APIs detection
+            const storageTypes = [];
+            if (window.localStorage) storageTypes.push('LocalStorage');
+            if (window.sessionStorage) storageTypes.push('SessionStorage');
+            if (window.indexedDB) storageTypes.push('IndexedDB');
+            document.getElementById('env-storage').textContent = storageTypes.join(', ') || 'None';
+
+            document.getElementById('env-coi').textContent = window.crossOriginIsolated ? 'Yes (Isolated)' : 'No';
+
+            DiagnosticStore.environment = {
+                userAgent: navigator.userAgent,
+                platform: navigator.platform,
+                language: navigator.language,
+                timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+                cookiesEnabled: navigator.cookieEnabled
+            };
+        }
+
+        // --- SEARCH & FILTERING LOGIC ---
+        function setupSearchAndExport() {
+            const searchInput = document.getElementById('diag-search');
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase().trim();
+                const cards = document.querySelectorAll('.diag-card');
+
+                cards.forEach(card => {
+                    const category = card.getAttribute('data-category').toLowerCase();
+                    const text = card.textContent.toLowerCase();
+                    if (category.includes(query) || text.includes(query)) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+
+            // JSON Export Buttons
+            document.getElementById('btn-copy-json').addEventListener('click', () => {
+                const jsonStr = JSON.stringify(DiagnosticStore, null, 2);
+                navigator.clipboard.writeText(jsonStr).then(() => {
+                    showToast('Copied diagnostic report to clipboard!');
+                }).catch(() => {
+                    showToast('Failed to copy to clipboard');
+                });
+            });
+
+            document.getElementById('btn-export-json').addEventListener('click', () => {
+                const jsonStr = JSON.stringify(DiagnosticStore, null, 2);
+                const blob = new Blob([jsonStr], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `CyberDiag_Report_${Date.now()}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('Diagnostic report downloaded!');
+            });
+        }
+
+        // --- INITIALIZATION ---
+        window.addEventListener('DOMContentLoaded', () => {
+            runNetworkDiagnostics();
+            runHardwareDiagnostics();
+            runGPUDiagnostics();
+            runAudioDiagnostics();
+            runFingerprintDiagnostics();
+            runEnvironmentDiagnostics();
+            setupSearchAndExport();
+        });
+    </script>
+</body>
+</html>
